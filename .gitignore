@@ -4,3 +4,5 @@ zephyr/
 modules/
 tools/
 .west/
+# test firmware Claude dropped here; never commit
+Claude outputs/

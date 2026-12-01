@@ -1,0 +1,80 @@
+parse_config:
+  preprocess: true
+  modifier_fn_map:
+    left_gui: Win
+    right_gui: Win
+    left_ctrl: Ctrl
+    left_alt: Alt
+    left_shift: Shft
+  raw_binding_map:
+    "&htq LWIN DEL": {t: DEL, h: Win}
+    "&htq LALT TAB": {t: TAB, h: Alt}
+    "&kp LALT": "Alt"
+    "&kp LGUI": "Win"
+    "&kp LCTRL": "Ctrl"
+    "&kp LSHFT": "Shift"
+    "&kp BSPC": "Bksp"
+    "&kp LC(Z)": "Undo"
+    "&kp LC(X)": "Cut"
+    "&kp LC(C)": "Copy"
+    "&kp LC(V)": "Paste"
+    "&kp LG(V)": "Clip board"
+    "&kp LA(LEFT)": "Back"
+    "&kp LA(RIGHT)": "Fwd"
+    "&kp LC(LS(TAB))": "Prev tab"
+    "&kp LC(TAB)": "Next tab"
+    "&msc SCRL_UP": "Scroll ↑"
+    "&msc SCRL_DOWN": "Scroll ↓"
+    "&msc SCRL_LEFT": "Scroll ←"
+    "&msc SCRL_RIGHT": "Scroll →"
+    "&mmv MOVE_UP": "Mouse ↑"
+    "&mmv MOVE_DOWN": "Mouse ↓"
+    "&mmv MOVE_LEFT": "Mouse ←"
+    "&mmv MOVE_RIGHT": "Mouse →"
+    "&mkp LCLK": "Left click"
+    "&mkp RCLK": "Right click"
+    "&mkp MCLK": "Middle click"
+    "&mo MOUSE": {t: "MOUSE", type: layer}
+    "&mo SYSTEM": {t: "SYSTEM", type: layer}
+    "&bt BT_SEL 0": "Device 1"
+    "&bt BT_SEL 1": "Device 2"
+    "&bt BT_SEL 2": "Device 3"
+    "&bt BT_SEL 3": "Device 4"
+    "&bt BT_SEL 4": "Device 5"
+    "&bt BT_CLR": {t: "Forget this device", type: danger}
+    "&td_ctrl": {t: "Ctrl", s: "2x: Alt+Tab", h: "3x: split"}
+    "&td_shift": {t: "Shift", s: "2x: CapsLk", h: "3x: CapsWord"}
+    "&td_LT_QWE": {t: "SYMBOL", s: "2x: lock ARROWS", type: layer}
+    "&td_RT_QWE": {t: "ARROWS", s: "2x: lock NUM", h: "3x: lock ARRW", type: layer}
+    "&td_RT_NUM": {t: "NUMPAD", s: "2x: unlock NUM", type: layer}
+    "&mac_Comma": "XL 6"
+    "&mac_pasteVlu": "XL PV"
+    "&studio_unlock": "Studio unlock"
+    "&bootloader": {t: "Boot loader", type: danger}
+    "&sys_reset": {t: "Reset", type: danger}
+    "&bt BT_CLR": {t: "BT clear", type: danger}
+    "&out OUT_TOG": "USB/BT toggle"
+    "&none": ""
+    "&tog GAMING": {t: "GAMING on/off", type: layer}
+    "&mo GAME_FN": {t: "GAME FN", type: layer}
+    "&tog ARROWS": {t: "ARROWS off", type: layer}
+    "&tog NUMPAD": {t: "NUMPAD on/off", type: layer}
+    "&tog QWERTY": {t: "(does nothing)", type: ghost}
+    "&to QWERTY": {t: "back to QWERTY", type: layer}
+draw_config:
+  key_w: 64
+  key_h: 58
+  split_gap: 40
+  combo_w: 30
+  combo_h: 26
+  small_pad: 2
+  dark_mode: false
+  svg_extra_style: |
+    rect.held { fill: #fff1b8; stroke: #c9a227; }
+    rect.danger { fill: #fde2e2; stroke: #c44; }
+    rect.layer { fill: #e3ecfb; }
+    rect.ghost { fill: #f4f4f4; }
+    text.hold { font-size: 10px; }
+    text.shifted { font-size: 10px; }
+    rect.combo { fill: #e8f5e9; stroke: #4c9a52; }
+    text.combo { font-size: 10px; }

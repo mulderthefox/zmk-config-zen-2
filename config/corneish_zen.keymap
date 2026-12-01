@@ -1,21 +1,17 @@
 #include <behaviors.dtsi>
 #include <dt-bindings/zmk/keys.h>
 #include <dt-bindings/zmk/bt.h>
+#include <dt-bindings/zmk/outputs.h>
+#include <dt-bindings/zmk/pointing.h>
 
-/ {
-  chosen {
-    zmk,matrix_transform = &default_transform;
-    //zmk,matrix_transform = &five_column_transform;
-  };
-};
-
-#define QWERTY 0
-#define NUMPAD 1
-#define SYMBOL 2
-#define ARROWS 3
-#define GAMING 4
-
-#define U_PSTE RS(LC(V))
+#define QWERTY  0
+#define GAMING  1
+#define GAME_FN 2
+#define NUMPAD  3
+#define SYMBOL  4
+#define ARROWS  5
+#define MOUSE   6
+#define SYSTEM  7
 
 &mt {
     tapping-term-ms = <250>;
@@ -24,257 +20,92 @@
 
 / {
 
-/*      
+/*
  *       BEHAVIORS                      =====================================================================
  */
 
-      behaviors {   
+      behaviors {
 
-/*       Right Hand Layer Toggles       -------------------------------------
- *
- *       QWERTY LAYER   
- *
- *       Usage: &td_RT_QWE
- *       Hold: Momentary NUMPAD Layer
- *       Double Tap: Toggle NUMPAD Layer
- *       Tripple Tap: Toggle ARROWS Layer
+/*       RIGHT THUMB (base layer), position 40
+ *       Hold: ARROWS layer      2 taps: NUMPAD on/off      3 taps: ARROWS on/off
  */
 
-         td_RT_QWE: tap_dance_0 {    
-               compatible = "zmk,behavior-tap-dance";  
-               label = "TAP_DANCE_RT_QWERTY";   
-               #binding-cells = <0>;    
-               tapping-term-ms = <300>;    
-               bindings = <&mo ARROWS>, <&tog NUMPAD>, <&tog ARROWS>; 
+         td_RT_QWE: tap_dance_0 {
+               compatible = "zmk,behavior-tap-dance";
+               #binding-cells = <0>;
+               tapping-term-ms = <300>;
+               bindings = <&mo ARROWS>, <&tog NUMPAD>, <&tog ARROWS>;
                };
- 
-/*       NUMPAD LAYER   
- *
- *       Usage: &td_RT_NUM
- *       Hold: Momentary QWERTY Layer
- *       Double Tap: Toggle ARROWS Layer
- */        
 
-         td_RT_NUM: tap_dance_1 {    
-               compatible = "zmk,behavior-tap-dance";  
-               label = "TAP_DANCE_RT_NUMPAD";   
-               #binding-cells = <0>;    
-               tapping-term-ms = <300>;    
-               bindings = <&mo NUMPAD>, <&tog NUMPAD>; 
-               };
- 
-
-/*       Left Hand Layer Toggles       -------------------------------------
- *
- *       QWERTY LAYER   
- *
- *       Usage: &td_LT_QWE
- *       Hold: Momentary NUMPAD Layer
- *       Double Tap: Toggle ARROWS Layer
+/*       RIGHT THUMB (numpad + symbol layers), position 40
+ *       Hold: NUMPAD layer      2 taps: NUMPAD on/off (how you leave a locked numpad)
  */
 
-         td_LT_QWE: tap_dance_2 {    
-               compatible = "zmk,behavior-tap-dance";  
-               label = "TAP_DANCE_LT_QWERTY";   
-               #binding-cells = <0>;    
-               tapping-term-ms = <300>;    
-               bindings = <&mo SYMBOL>, <&tog ARROWS>; 
+         td_RT_NUM: tap_dance_1 {
+               compatible = "zmk,behavior-tap-dance";
+               #binding-cells = <0>;
+               tapping-term-ms = <300>;
+               bindings = <&mo NUMPAD>, <&tog NUMPAD>;
                };
- 
-/*       NUMPAD LAYER   
- *
- *       Usage: &td_LT_NUM
- *       Hold: Momentary QWERTY Layer
- *       Double Tap: Toggle QWERTY Layer
- */        
 
-         td_LT_NUM: tap_dance_3 {    
-               compatible = "zmk,behavior-tap-dance";  
-               label = "TAP_DANCE_LT_NUMPAD";   
-               #binding-cells = <0>;    
-               tapping-term-ms = <300>;    
-               bindings = <&mo QWERTY>, <&tog QWERTY>; 
+/*       LEFT THUMB, position 37
+ *       Hold: SYMBOL layer      2 taps: ARROWS on/off
+ */
+
+         td_LT_QWE: tap_dance_2 {
+               compatible = "zmk,behavior-tap-dance";
+               #binding-cells = <0>;
+               tapping-term-ms = <300>;
+               bindings = <&mo SYMBOL>, <&tog ARROWS>;
                };
- 
 
-/*       Left SHIFT Key                   -------------------------------------
- *
- *       Usage: &td_shift
- *       Hold: SHIFT
- *       Double Tap: Caps Lock
- *       Tripple Tap: Caps Word
+/*       LEFT SHIFT, position 24
+ *       Hold: Shift      2 taps: Caps Lock      3 taps: Caps Word (caps until space/punctuation)
  */
 
          td_shift: tap_dance_4 {
               compatible = "zmk,behavior-tap-dance";
-              label = "TAP_DANCE_SHIFT";
               #binding-cells = <0>;
               tapping-term-ms = <300>;
               bindings = <&kp LSHFT>, <&kp CAPSLOCK>, <&caps_word>;
          };
 
-/*
- *       Tab Esc Win                     -------------------------------------
- *
- *       Usage: &td_tab
- *       Hold: Control
- *       Double Tap: Alt+Tab
- */
-
-         td_tab: tap_dance_5 {
-              compatible = "zmk,behavior-tap-dance";
-              label = "TAP_DANCE_TAB";
-              #binding-cells = <0>;
-              tapping-term-ms = <300>;
-              bindings = <&kp TAB>, <&kp LWIN>, <&kp ESC>;
-         };         
-
-/*
- *       Control and Alt Tab                     -------------------------------------
- *
- *       Usage: &td_ctrl
- *       Hold: Control
- *       Double Tap: Alt+Tab
+/*       LEFT CTRL, position 12
+ *       Hold: Ctrl      2 taps: Alt+Tab      3 taps: split-screen macro
  */
 
          td_ctrl: tap_dance_6 {
               compatible = "zmk,behavior-tap-dance";
-              label = "TAP_DANCE_CONTROL";
               #binding-cells = <0>;
               tapping-term-ms = <300>;
               bindings = <&kp LCTRL>, <&kp LA(TAB)>, <&mac_split>;
-         };  
-
-/*
- *       Backspace                     -------------------------------------
- *
- *       Usage: &td_backspace
- *       Hold: Backspace
- *       Double Backspace
- *       Tripple Tap: Ctrl + Backspace
- */
-
-         td_backspace: tap_dance_7 {
-              compatible = "zmk,behavior-tap-dance";
-              label = "TAP_DANCE_BACKSPACE";
-              #binding-cells = <0>;
-              tapping-term-ms = <100>;
-              bindings = <&kp BSPC>, <&mac_db>, <&kp LC(BSPC)>;
-         };  
-
-/*
- *       Semicolon                     -------------------------------------
- *
- *       Usage: &td_comma
- *       Hold: Comma
- *       Double Ctrl + COMMA
- */
-
-         td_comma: tap_dance_8 {
-              compatible = "zmk,behavior-tap-dance";
-              label = "TAP_DANCE_COMMA";
-              #binding-cells = <0>;
-              tapping-term-ms = <300>;
-              bindings = <&kp COMMA>, <&kp LC(COMMA)>;
-         };  
-
-/*
- *       double zero hold tap                     -------------------------------------
- *
- *       Usage: &ht0 LC(V) 0
- */
-
-         ht0: holdtap0 {
-               compatible = "zmk,behavior-hold-tap";
-               label = "HT_ZERO";
-               #binding-cells = <2>;
-               tapping-term-ms = <200>; 
-               quick-tap-ms = <0>;
-               flavor = "tap-preferred";
-               bindings = <&kp>, <&mac_dz>;
          };
 
-
-/*
- *       slipt screen hold tap                     -------------------------------------
- *
- *       Usage: &ht1 0 APOSTROPHE
+/*       HOLD-TAP WITH REPEAT: &htq <hold> <tap>
+ *       Tap: tap key      Hold: hold key      Tap, then press-and-hold: tap key repeats
+ *       Used for Tab/Alt (top-left) and Del/Win (left thumb)
  */
 
-         ht1: holdtap1 {
+         htq: hold_tap_quick {
                compatible = "zmk,behavior-hold-tap";
-               label = "HT_SPLIT";
                #binding-cells = <2>;
-               tapping-term-ms = <200>; 
-               quick-tap-ms = <0>;
+               tapping-term-ms = <250>;
+               quick-tap-ms = <200>;
                flavor = "tap-preferred";
-               bindings = <&mac_split>, <&kp>;
+               bindings = <&kp>, <&kp>;
          };
-
-/*
- *       slipt screen hold tap                     -------------------------------------
- *
- *       Usage: &ht3 LC(V) 0 
- */
-
-         ht3: holdtap3 {
-               compatible = "zmk,behavior-hold-tap";
-               label = "HT_GST";
-               #binding-cells = <2>;
-               tapping-term-ms = <200>; 
-               quick-tap-ms = <0>;
-               flavor = "tap-preferred";
-               bindings = <&kp>, <&mac_gst>;
-         };
-
-
 
       };
 
-/*      
+/*
  *       MACROS                           =====================================================================
  */
 
-macros { 
+macros {
 
-/*       
- *       Double Zero   
- *
- *       Usage: &mac_dz
- */
+/*       Split screen: Win+Left, Alt+Tab, Win+Right (snaps current window left, next window right) */
 
-        mac_dz: mac_doublezero {
-            label = "MAC_DOUBLEZERO";
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            tap-ms = <10>;
-            bindings
-                = <&macro_tap &kp N0 &kp N0>;
-        };
-
-/*       
- *       Double Backspace   
- *
- *       Usage: &mac_db
- */
-
-        mac_db: mac_doubleback {
-            label = "MAC_DOUBLEBACK";
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            tap-ms = <10>;
-            bindings
-                = <&macro_tap &kp BSPC &kp BSPC>;
-        };
-
-/*       
- *       Split Screen   
- *
- *       Usage: &mac_split
- *
- */
         mac_split: mac_splitscreen {
-            label = "MAC_SPLITSCREEN";
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
             bindings
@@ -285,49 +116,18 @@ macros {
                  , <&macro_tap &kp LG(RIGHT_ARROW)>
                  ;
         };
-    
-/*       
- *       GST   
- *
- *       Usage: &mac_gst
- */
 
-        mac_gst: mac_geest {
-            label = "MAC_GST";
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings
-                = <&macro_tap &kp TAB &kp G &kp S &kp T &kp TAB &kp KP_N1 &kp TAB>;
-        };
-
-/*       
- *       xeroGST   
- *
- *       Usage: &mac_xeroGST
- */
-
-        mac_xeroGST: mac_xeroogst {
-            label = "MAC_XEROGST";
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings
-                = <&macro_tap &kp LC(A) &kp LC(C) &kp TAB &kp G &kp S &kp T &kp TAB &kp KP_N1 &kp TAB &kp LC(V) &kp LS(TAB) &kp LS(TAB) &kp LS(TAB) &kp LS(TAB) &kp LS(TAB) &kp LS(TAB) &kp LS(TAB) &kp END &kp MINUS &kp LC(V) &kp TAB >;
-        };
-
-/*       
- *       Alt Codes   
- */
+/*       Excel: Alt, 6  -> Quick Access Toolbar button 6 (comma style). Fired by S+D combo */
 
         mac_Comma: mac_comma {
-            label = "MAC_COMMA";
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
             bindings
                 = <&macro_tap &kp LEFT_ALT &kp KP_N6>;
         };
 
+/*       Excel: Alt, 0, 9, V  -> Quick Access Toolbar 09, then V (paste values). Fired by D+F combo */
         mac_pasteVlu: mac_pastevlu {
-            label = "MAC_PSTVLU";
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
             bindings
@@ -338,118 +138,135 @@ macros {
 
 combos {
       compatible = "zmk,combos";
-      
-      // Left-hand combos
-
-        combo_clrfilter {
-            timeout-ms = <50>;
-            key-positions = <1 2>;
-            bindings = <&kp KP_N9 &kp KP_N9 &kp KP_N1>;
-        };
-
-        combo_reffilter {
-            timeout-ms = <50>;
-            key-positions = <13 14>;
-            bindings = <&kp LEFT_ALT &kp KP_N2>;
-        }; 
 
         combo_comma {
             timeout-ms = <50>;
+            layers = <QWERTY>;
+            require-prior-idle-ms = <150>;
             key-positions = <14 15>;
             bindings = <&mac_Comma>;
-        }; 
+        };
 
         combo_pstvlu {
             timeout-ms = <50>;
+            layers = <QWERTY>;
+            require-prior-idle-ms = <150>;
             key-positions = <15 16>;
             bindings = <&mac_pasteVlu>;
         };
 
-        combo_xeroGST {
+        combo_gaming {
             timeout-ms = <50>;
-            key-positions = <14 15 16>;
-            bindings = <&mac_xeroGST>;
-        }; 
+            layers = <QWERTY GAMING>;
+            key-positions = <1 2 3 4>;
+            bindings = <&tog GAMING>;
+        };
 
         combo_arrowLayer {
             timeout-ms = <50>;
+            layers = <QWERTY>;
             key-positions = <37 38>;
-            bindings = <&mo ARROWS>;          
-        }; 
-
-
-      // Right-hand combos
-
-      combo_xeroGST {
-            timeout-ms = <50>;
-            key-positions = <19 20 21>;
-            bindings = <&mac_xeroGST>;
-        }; 
+            bindings = <&mo ARROWS>;
+        };
 
     };
 
-/*       
+/*
  *      KEYMAP                            =====================================================================
  *      &kp - normal key press
  *      &mt - long key press, normal key press
  *      &td - tap dance - defined above (double tap, tripple tap, etc)
- *      &lt - layer tap - 
+ *      &lt - layer tap -
  */
 
         keymap {
                 compatible = "zmk,keymap";
 
+/*  Layer 0: everyday typing. Small labels in the map = long press */
                 qwerty_layer {
-                        label = "QWERTY";
+                        display-name = "QWERTY";
                         bindings = <
-   &kp TAB        &mt QMARK Q    &mt AT W       &mt LPAR E        &mt RPAR R        &mt HASH T                                  &kp Y      &kp U       &mt PAGE_UP I        &kp O        &kp P       &td_backspace
-   &td_ctrl       &kp A          &mt LC(S) S    &mt LC(C) D       &mt LC(V) F       &mt LG(V) G                           &kp H      &mt HOME J  &mt PAGE_DOWN K      &mt END L    &kp SEMI    &kp APOSTROPHE 
-   &td_shift      &mt LC(Z) Z    &mt LC(X) X    &mt LBRC C        &mt RBRC V        &mt TILDE  B                                &kp N      &kp M       &td_comma            &kp DOT      &kp RALT    &kp KP_ENTER
-                                                &mt LWIN DEL      &td_LT_QWE        &lt NUMPAD SPACE                            &lt NUMPAD SPACE       &td_RT_QWE           &lt ARROWS TAB
-
+   &htq LALT TAB  &mt QMARK Q    &mt AT W     &mt LPAR E   &mt RPAR R   &mt HASH T        &mt LC(EQUAL) Y  &kp U       &mt PAGE_UP I    &kp O      &kp P     &kp BSPC
+   &td_ctrl       &mt LG(DOT) A  &mt LC(S) S  &mt LC(C) D  &mt LC(V) F  &mt LG(V) G       &mt LC(MINUS) H  &mt HOME J  &mt PAGE_DOWN K  &mt END L  &kp SEMI  &kp APOSTROPHE
+   &td_shift      &mt LC(Z) Z    &mt LC(X) X  &mt LBRC C   &mt RBRC V   &mt TILDE  B      &kp N            &kp M       &mt DEL COMMA    &kp DOT    &kp LALT  &kp RET
+                                              &htq LWIN DEL  &td_LT_QWE   &lt NUMPAD SPACE      &lt NUMPAD SPACE  &td_RT_QWE  &lt ARROWS TAB
                         >;
                 };
 
+/*  Layer 1: plain keys, no long presses. Toggle: Q+W+E+R together */
+                gaming_layer {
+                        display-name = "GAMING";
+                        bindings = <
+   &kp TAB    &kp Q  &kp W  &kp E  &kp R  &kp T      &kp Y  &kp U  &kp I      &kp O    &kp P     &kp BSPC
+   &kp LCTRL  &kp A  &kp S  &kp D  &kp F  &kp G      &kp H  &kp J  &kp K      &kp L    &kp SEMI  &kp SQT
+   &kp LSHFT  &kp Z  &kp X  &kp C  &kp V  &kp B      &kp N  &kp M  &kp COMMA  &kp DOT  &kp FSLH  &kp RET
+                            &kp LALT  &mo GAME_FN  &kp SPACE      &kp SPACE  &mo GAME_FN  &kp ESC
+                        >;
+                };
+
+/*  Layer 2: hold either middle thumb while GAMING. Numbers, F-keys, arrows */
+                gamefn_layer {
+                        display-name = "GAME FN";
+                        bindings = <
+   &kp ESC  &kp N1  &kp N2  &kp N3  &kp N4  &kp N5      &none   &none     &kp UP    &none      &none    &trans
+   &trans   &kp N6  &kp N7  &kp N8  &kp N9  &kp N0      &none   &kp LEFT  &kp DOWN  &kp RIGHT  &none    &none
+   &trans   &kp F1  &kp F2  &kp F3  &kp F4  &kp F5      &kp F6  &kp F7    &kp F8    &kp F9     &kp F10  &kp F11
+                            &trans  &trans  &trans      &trans  &trans  &kp F12
+                        >;
+                };
+
+/*  Layer 3: hold either Space; double-tap right middle thumb to lock */
                 numpad_layer {
-                        label = "NUMPAD";
+                        display-name = "NUMPAD";
                         bindings = <
-   &td_backspace         &kp KP_MULTIPLY    &mt AT KP_N7     &mt LPAR KP_N8    &mt RPAR KP_N9     &mt RA(EQUAL) MINUS          &mt UNDER MINUS     &kp KP_N7         &mt PAGE_UP KP_N8      &kp KP_N9       &kp KP_MULTIPLY          &td_backspace
-   &mt RA(EQUAL) EQUAL   &kp KP_SLASH       &mt LC(S) KP_N4  &mt LC(C) KP_N5   &mt LC(V) KP_N6    &mt LC(KP_PLUS) KP_PLUS      &kp KP_PLUS         &mt HOME KP_N4    &mt PAGE_DOWN KP_N5    &mt END KP_N6   &mt BACKSLASH KP_SLASH   &kp DEL 
-   &kp KP_ENTER          &kp DEL            &mt LC(X) KP_N1  &mt LBRC KP_N2    &mt LBRC KP_N3     &mt LC(LS(DOWN)) DOT         &kp DOT             &kp KP_N1         &kp KP_N2              &kp KP_N3       &mt RA(EQUAL) TAB        &mt RA(EQUAL) EQUAL
-                                                             &kp KP_N0         &lt ARROWS NUMPAD  &kp SPACE                    &kp SPACE           &td_RT_NUM        &kp KP_N0
-
+   &kp BSPC             &kp STAR  &mt AT N7     &mt LPAR N8   &mt RPAR N9   &mt RA(EQUAL) MINUS       &mt UNDER MINUS  &kp N7       &mt PAGE_UP N8    &kp N9      &kp STAR            &kp BSPC
+   &mt RA(EQUAL) EQUAL  &kp FSLH  &mt LC(S) N4  &mt LC(C) N5  &mt LC(V) N6  &mt LC(KP_PLUS) PLUS      &kp PLUS         &mt HOME N4  &mt PAGE_DOWN N5  &mt END N6  &mt BACKSLASH FSLH  &kp DEL
+   &kp RET              &kp DEL   &mt LC(X) N1  &mt LBRC N2   &mt RBRC N3   &mt LC(LS(DOWN)) DOT      &kp DOT          &kp N1       &kp N2            &kp N3      &mt RA(EQUAL) TAB   &mt RA(EQUAL) EQUAL
+                                                &kp N0        &lt ARROWS TAB  &kp SPACE                 &kp SPACE  &td_RT_NUM  &kp N0
                         >;
                 };
 
+/*  Layer 4: hold left middle thumb. Right outer thumb from here = SYSTEM */
                 symbol_layer {
-                        label = "SYMBOL";
+                        display-name = "SYMBOL";
                         bindings = <
-   &kp ESC        &mt QMARK EXCL    &mt AT PIPE     &mt LPAR LBKT    &mt RPAR RBKT     &mt GRAVE PIPE                       &none   &kp F7    &kp F8   &kp F9   &none    &none
-   &td_ctrl       &mt LC(A) AMPS    &mt LC(S) DLLR  &kp PRCNT        &kp DLLR          &mt LC(KP_PLUS) F4                   &none   &kp F4    &kp F5   &kp F6   &none    &none 
-   &kp KP_ENTER   &mt LC(Z) TILDE   &mt LC(X) PRCNT &mt LBRC LT      &mt LBRC GT       &mt LC(LS(DOWN)) F8                  &none   &kp F1    &kp F2   &kp F3   &none    &none
-                                                    &kp DEL          &tog NUMPAD       &kp SPACE                            &none   &td_RT_NUM   &kp KP_N0
-
+   &kp ESC   &mt QMARK EXCL   &mt AT TILDE    &mt LPAR LBKT  &mt RPAR RBKT  &mt GRAVE PIPE           &none  &kp F7  &kp F8  &kp F9  &kp F12  &none
+   &td_ctrl  &mt LC(A) AMPS   &mt LC(S) DLLR  &kp PRCNT      &kp EQUAL      &mt LC(KP_PLUS) F4       &none  &kp F4  &kp F5  &kp F6  &kp F11  &none
+   &kp RET   &mt LC(Z) CARET  &mt LC(X) STAR  &mt LBRC LT    &mt RBRC GT    &mt LC(LS(DOWN)) F8      &none  &kp F1  &kp F2  &kp F3  &kp F10  &none
+                                              &kp DEL        &tog NUMPAD    &kp SPACE                &none  &td_RT_NUM  &mo SYSTEM
                         >;
                 };
 
+/*  Layer 5: hold right middle or right outer thumb. Left hand = modifiers + edit, right = navigation + scroll */
                 arrows_layer {
-                        label = "ARROWS";
+                        display-name = "ARROWS";
                         bindings = <
-   &bt BT_SEL 0   &none   &none       &kp UP       &none         &none                                                          &tog GAMING   &none         &kp UP      &none       &none   &bt BT_SEL 3
-   &bt BT_SEL 1   &none   &kp LEFT    &kp DOWN     &kp RIGHT     &none                                                          &none         &kp LEFT      &kp DOWN    &kp RIGHT   &none   &bt BT_SEL 4
-   &bt BT_SEL 2   &none   &none       &none        &none         &none                                                          &none         &none         &none       &none       &none   &bt BT_SEL 5
-                                      &bt BT_CLR   &tog ARROWS   &kp SPACE                                                      &kp SPACE  &tog ARROWS   &none         
+   &kp ESC    &kp LA(LEFT)  &kp LC(LS(TAB))  &kp LC(TAB)  &kp LA(RIGHT)  &none          &msc SCRL_UP    &kp HOME         &kp UP    &kp END    &kp PG_UP  &kp BSPC
+   &kp LCTRL  &kp LGUI      &kp LALT         &kp LCTRL    &kp LSHFT      &none          &msc SCRL_DOWN  &kp LEFT         &kp DOWN  &kp RIGHT  &kp PG_DN  &kp DEL
+   &kp LSHFT  &kp LC(Z)     &kp LC(X)        &kp LC(C)    &kp LC(V)      &kp LG(V)      &msc SCRL_LEFT  &msc SCRL_RIGHT  &none     &none      &none      &kp RET
+                                             &none        &mo MOUSE      &kp SPACE      &kp SPACE  &tog ARROWS  &none
                         >;
                 };
 
-               gaming_layer {
-                        label = "GAMING";
+/*  Layer 6: from ARROWS, also hold left middle thumb. Right hand moves the pointer, left clicks */
+                mouse_layer {
+                        display-name = "MOUSE";
                         bindings = <
-   &kp TAB      &kp Q    &kp W    &kp E    &kp R    &kp T                                                                       &tog GAMING   &none         &kp UP      &none      &none    &td_backspace
-   &kp LCTRL    &kp A    &kp S    &kp D    &kp F    &kp G                                                                       &none         &kp LEFT      &kp DOWN   &kp RIGHT   &none    &none 
-   &kp LSHIFT   &kp Z    &kp X    &kp C    &kp V    &kp B                                                                       &none         &none         &none      &none       &none    &none
-                     &tog QWERTY    &mo SYMBOL      &kp SPACE                                                                   &to QWERTY    &td_RT_QWE           &lt ARROWS TAB
+   &trans  &trans  &trans     &trans     &trans     &trans      &msc SCRL_UP    &none           &mmv MOVE_UP    &none            &none  &trans
+   &trans  &trans  &mkp MCLK  &mkp RCLK  &mkp LCLK  &trans      &msc SCRL_DOWN  &mmv MOVE_LEFT  &mmv MOVE_DOWN  &mmv MOVE_RIGHT  &none  &trans
+   &trans  &trans  &trans     &trans     &trans     &trans      &trans          &trans          &none           &none            &none  &trans
+                              &mkp RCLK  &trans     &mkp LCLK      &trans  &trans  &trans
+                        >;
+                };
 
+/*  Layer 7: hold left middle thumb (SYMBOL) + right outer thumb. Bluetooth, USB/BT, flashing */
+                system_layer {
+                        display-name = "SYSTEM";
+                        bindings = <
+   &bootloader  &none           &none  &none  &none  &none            &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4  &bootloader
+   &sys_reset   &studio_unlock  &none  &none  &none  &tog GAMING      &out OUT_TOG  &none         &none         &none         &none         &sys_reset
+   &none        &none           &none  &none  &none  &none            &none         &none         &none         &none         &none         &bt BT_CLR
+                                       &none  &trans  &none            &none  &none  &trans
                         >;
                 };
         };

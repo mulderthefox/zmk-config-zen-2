@@ -1,0 +1,6 @@
+/*
+ * Self-built Corne (nice!nano v2, 6 columns, no display).
+ * Same 42-key matrix as the Corne-ish Zen, so it simply reuses the Zen keymap.
+ * Edit corneish_zen.keymap; both keyboards get the change on the next build.
+ */
+#include "corneish_zen.keymap"

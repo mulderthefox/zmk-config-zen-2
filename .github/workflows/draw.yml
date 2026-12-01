@@ -1,0 +1,21 @@
+# Redraws the keymap picture (keymap-drawer/corneish_zen.svg) whenever the keymap changes.
+# It commits the new picture back to the repo, so run "git pull" before your next edit.
+name: Draw keymap
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "config/corneish_zen.keymap"
+      - "keymap_drawer.config.yaml"
+
+permissions:
+  contents: write
+
+jobs:
+  draw:
+    uses: caksoylar/keymap-drawer/.github/workflows/draw-zmk.yml@main
+    with:
+      keymap_patterns: "config/corneish_zen.keymap"
+      config_path: "keymap_drawer.config.yaml"
+      output_folder: "keymap-drawer"
+      commit_message: "Redraw keymap [skip ci]"
