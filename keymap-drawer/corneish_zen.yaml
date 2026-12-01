@@ -1,0 +1,359 @@
+layout: {zmk_keyboard: corneish_zen}
+layers:
+  QWERTY:
+  - {t: TAB, h: Alt}
+  - {t: Q, h: '?'}
+  - {t: W, h: '@'}
+  - {t: E, h: (}
+  - {t: R, h: )}
+  - {t: T, h: '#'}
+  - {t: Y, h: Ctrl+=}
+  - U
+  - {t: I, h: PAGE UP}
+  - O
+  - P
+  - Bksp
+  - {t: Ctrl, h: '3x: split', s: '2x: Alt+Tab'}
+  - {t: A, h: Win+.}
+  - {t: S, h: Ctrl+S}
+  - {t: D, h: Copy}
+  - {t: F, h: Paste}
+  - {t: G, h: Clip board}
+  - {t: H, h: Ctrl+-}
+  - {t: J, h: HOME}
+  - {t: K, h: PAGE DOWN}
+  - {t: L, h: END}
+  - ;
+  - ''''
+  - {t: Shift, h: '3x: CapsWord', s: '2x: CapsLk'}
+  - {t: Z, h: Undo}
+  - {t: X, h: Cut}
+  - {t: C, h: '{'}
+  - {t: V, h: '}'}
+  - {t: B, h: '~'}
+  - N
+  - M
+  - {t: ',', h: DEL}
+  - .
+  - Alt
+  - RET
+  - {t: DEL, h: Win}
+  - {t: SYMBOL, s: '2x: lock ARROWS', type: layer}
+  - {t: SPACE, h: NUMPAD}
+  - {t: SPACE, h: NUMPAD}
+  - {t: ARROWS, h: '3x: lock ARRW', s: '2x: lock NUM', type: layer}
+  - {t: TAB, h: ARROWS}
+  GAMING:
+  - TAB
+  - Q
+  - W
+  - E
+  - R
+  - T
+  - Y
+  - U
+  - I
+  - O
+  - P
+  - Bksp
+  - Ctrl
+  - A
+  - S
+  - D
+  - F
+  - G
+  - H
+  - J
+  - K
+  - L
+  - ;
+  - ''''
+  - Shift
+  - Z
+  - X
+  - C
+  - V
+  - B
+  - N
+  - M
+  - ','
+  - .
+  - /
+  - RET
+  - Alt
+  - {t: GAME FN, type: layer}
+  - SPACE
+  - SPACE
+  - {t: GAME FN, type: layer}
+  - ESC
+  GAME FN:
+  - ESC
+  - '1'
+  - '2'
+  - '3'
+  - '4'
+  - '5'
+  - ''
+  - ''
+  - UP
+  - ''
+  - ''
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - '6'
+  - '7'
+  - '8'
+  - '9'
+  - '0'
+  - ''
+  - LEFT
+  - DOWN
+  - RIGHT
+  - ''
+  - ''
+  - {t: ▽, type: trans}
+  - F1
+  - F2
+  - F3
+  - F4
+  - F5
+  - F6
+  - F7
+  - F8
+  - F9
+  - F10
+  - F11
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - F12
+  NUMPAD:
+  - Bksp
+  - '*'
+  - {t: '7', h: '@'}
+  - {t: '8', h: (}
+  - {t: '9', h: )}
+  - {t: '-', h: AltGr+=}
+  - {t: '-', h: _}
+  - '7'
+  - {t: '8', h: PAGE UP}
+  - '9'
+  - '*'
+  - Bksp
+  - {t: '=', h: AltGr+=}
+  - /
+  - {t: '4', h: Ctrl+S}
+  - {t: '5', h: Copy}
+  - {t: '6', h: Paste}
+  - {t: +, h: Ctrl+KP PLUS}
+  - +
+  - {t: '4', h: HOME}
+  - {t: '5', h: PAGE DOWN}
+  - {t: '6', h: END}
+  - {t: /, h: \}
+  - DEL
+  - RET
+  - DEL
+  - {t: '1', h: Cut}
+  - {t: '2', h: '{'}
+  - {t: '3', h: '}'}
+  - {t: ., h: Ctrl+Shft+DOWN}
+  - .
+  - '1'
+  - '2'
+  - '3'
+  - {t: TAB, h: AltGr+=}
+  - {t: '=', h: AltGr+=}
+  - '0'
+  - {t: TAB, h: ARROWS}
+  - {t: SPACE, type: held}
+  - SPACE
+  - {t: NUMPAD, s: '2x: unlock NUM', type: layer}
+  - '0'
+  SYMBOL:
+  - ESC
+  - {t: '!', h: '?'}
+  - {t: '~', h: '@'}
+  - {t: '[', h: (}
+  - {t: ']', h: )}
+  - {t: '|', h: '`'}
+  - ''
+  - F7
+  - F8
+  - F9
+  - F12
+  - ''
+  - {t: Ctrl, h: '3x: split', s: '2x: Alt+Tab'}
+  - {t: '&', h: Ctrl+A}
+  - {t: $, h: Ctrl+S}
+  - '%'
+  - '='
+  - {t: F4, h: Ctrl+KP PLUS}
+  - ''
+  - F4
+  - F5
+  - F6
+  - F11
+  - ''
+  - RET
+  - {t: ^, h: Undo}
+  - {t: '*', h: Cut}
+  - {t: <, h: '{'}
+  - {t: '>', h: '}'}
+  - {t: F8, h: Ctrl+Shft+DOWN}
+  - ''
+  - F1
+  - F2
+  - F3
+  - F10
+  - ''
+  - DEL
+  - {t: NUMPAD on/off, type: layer}
+  - SPACE
+  - ''
+  - {t: NUMPAD, s: '2x: unlock NUM', type: layer}
+  - {t: SYSTEM, type: layer}
+  ARROWS:
+  - ESC
+  - Back
+  - Prev tab
+  - Next tab
+  - Fwd
+  - ''
+  - Scroll ↑
+  - HOME
+  - UP
+  - END
+  - PG UP
+  - Bksp
+  - Ctrl
+  - Win
+  - Alt
+  - Ctrl
+  - Shift
+  - ''
+  - Scroll ↓
+  - LEFT
+  - DOWN
+  - RIGHT
+  - PG DN
+  - DEL
+  - Shift
+  - Undo
+  - Cut
+  - Copy
+  - Paste
+  - Clip board
+  - Scroll ←
+  - Scroll →
+  - ''
+  - ''
+  - ''
+  - RET
+  - ''
+  - {t: MOUSE, type: layer}
+  - SPACE
+  - SPACE
+  - {t: ARROWS off, type: layer}
+  - {type: held}
+  MOUSE:
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - Scroll ↑
+  - ''
+  - Mouse ↑
+  - ''
+  - ''
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - Middle click
+  - Right click
+  - Left click
+  - {t: ▽, type: trans}
+  - Scroll ↓
+  - Mouse ←
+  - Mouse ↓
+  - Mouse →
+  - ''
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - ''
+  - ''
+  - ''
+  - {t: ▽, type: trans}
+  - Right click
+  - {t: ▽, type: trans}
+  - Left click
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  SYSTEM:
+  - {t: Boot loader, type: danger}
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - Device 1
+  - Device 2
+  - Device 3
+  - Device 4
+  - Device 5
+  - {t: Boot loader, type: danger}
+  - {t: Reset, type: danger}
+  - Studio unlock
+  - ''
+  - ''
+  - ''
+  - {t: GAMING on/off, type: layer}
+  - USB/BT toggle
+  - ''
+  - ''
+  - ''
+  - ''
+  - {t: Reset, type: danger}
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - {t: BT clear, type: danger}
+  - ''
+  - {t: ▽, type: trans}
+  - ''
+  - ''
+  - ''
+  - {t: ▽, type: trans}
+combos:
+- p: [14, 15]
+  k: XL 6
+  l: [QWERTY]
+- p: [15, 16]
+  k: XL PV
+  l: [QWERTY]
+- p: [1, 2, 3, 4]
+  k: {t: GAMING on/off, type: layer}
+  l: [QWERTY, GAMING]
+- p: [37, 38]
+  k: ARROWS
+  l: [QWERTY]
