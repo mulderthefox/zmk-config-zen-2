@@ -2,10 +2,21 @@ manifest:
   remotes:
     - name: zmkfirmware
       url-base: https://github.com/zmkfirmware
+    - name: zzeneg # Raw HID add-on (lets the keyboard talk to apps on the computer)
+      url-base: https://github.com/zzeneg
+    - name: srwi # KeyPeek add-on (tells the KeyPeek overlay which layer is active)
+      url-base: https://github.com/srwi
   projects:
     - name: zmk
       remote: zmkfirmware
       revision: v0.3 # pinned release; must match the @v0.3 in .github/workflows/build.yml
       import: app/west.yml
+    # Pinned to the exact versions test-built against ZMK v0.3 on 2026-11-30.
+    - name: zmk-raw-hid
+      remote: zzeneg
+      revision: 6a37765dfab6197292e7a9f47305dcf87386d56a
+    - name: zmk-keypeek-layer-notifier
+      remote: srwi
+      revision: 23a9e46287e083a66d1d6f1939f68efb1f0f5295
   self:
     path: config
